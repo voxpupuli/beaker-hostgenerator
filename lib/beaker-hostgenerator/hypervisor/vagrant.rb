@@ -157,6 +157,13 @@ module BeakerHostGenerator
         },
       }.freeze
 
+      # Platforms that have no Vagrant box for any provider and no provider
+      # build to point at. A user-supplied box is still accepted.
+      NO_VAGRANT_BOX_PLATFORMS = {
+        'sles16-S390X' => 'SLES 16 on s390x has no Vagrant box',
+        'sles16-POWER' => 'SLES 16 on ppc64le has no Vagrant box',
+      }.freeze
+
       # The Vagrant provider used by each hypervisor, for the distributions that
       # publish one box file per provider on their own mirror (CentOS Stream and
       # Rocky Linux). 'provider' is the provider's name, which the file names
@@ -188,6 +195,12 @@ module BeakerHostGenerator
       }.freeze
 
       def generate_node(node_info, base_config, bhg_version)
+        if (reason = NO_VAGRANT_BOX_PLATFORMS[node_info['platform']]) &&
+           !node_info['host_settings'].key?('box')
+          raise BeakerHostGenerator::Exceptions::InvalidNodeSpecError,
+                "#{reason}. Choose a box with {box=...}."
+        end
+
         base_config['box'] = case node_info['ostype']
                              when /^openbsd/
                                box = node_info['host_settings']['box']
