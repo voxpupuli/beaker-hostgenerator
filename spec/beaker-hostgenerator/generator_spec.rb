@@ -155,6 +155,22 @@ module BeakerHostGenerator
       end
     end
 
+    context 'SLES on docker' do
+      include GeneratorTestHelpers
+
+      it 'rejects versions without a BCI image' do
+        expect { run_cli_with_options(['--hypervisor', 'docker', 'sles12-64']) }
+          .to raise_error(Exceptions::InvalidNodeSpecError,
+                          'No Docker image is available for sles12-64. Supported SLES versions: 15, 16. ' \
+                          'Choose an image with {image=...} to use another version.')
+      end
+
+      it 'allows other versions with an explicit image' do
+        config = run_cli_with_options(['--hypervisor', 'docker', 'sles12-64{image=custom/sles12}'])
+        expect(config.fetch('HOSTS').values.first).to include('image' => 'custom/sles12')
+      end
+    end
+
     context 'pe_dir for versions < 2021.0' do
       let(:dev_version) { '2019.8.0-rc4-11-g123abcd' }
       let(:dev_version_no_rc) { '2019.8.0-1-g123abcd' }

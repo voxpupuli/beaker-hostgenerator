@@ -1,0 +1,33 @@
+---
+arguments_string: --hypervisor=docker sles15-64-sles16-64
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles15-64-1:
+      docker_cmd:
+      - "/sbin/init"
+      image: registry.suse.com/bci/bci-init:15.7
+      docker_platform: linux/amd64
+      platform: sles-15-x86_64
+      docker_image_commands:
+      - cp /bin/true /sbin/agetty
+      - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
+      hypervisor: docker
+      roles:
+      - agent
+    sles16-64-1:
+      docker_cmd:
+      - "/sbin/init"
+      image: registry.suse.com/bci/bci-init:16.1
+      docker_platform: linux/amd64
+      platform: sles-16-x86_64
+      docker_image_commands:
+      - cp /bin/true /sbin/agetty
+      - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
+      hypervisor: docker
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:

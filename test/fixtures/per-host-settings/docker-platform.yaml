@@ -1,5 +1,5 @@
 ---
-arguments_string: "--hypervisor=docker almalinux9-64-almalinux9-AARCH64-redhat9-POWER-centos9-64-debian10-32-sles12-S390X-windows2019-64-aix72-POWER-ubuntu2204-AARCH64{docker_platform=linux/arm64/v8}"
+arguments_string: "--hypervisor=docker almalinux9-64-almalinux9-AARCH64-redhat9-POWER-centos9-64-debian10-32-sles15-S390X-windows2019-64-aix72-POWER-ubuntu2204-AARCH64{docker_platform=linux/arm64/v8}"
 environment_variables: {}
 expected_hash:
   HOSTS:
@@ -64,11 +64,15 @@ expected_hash:
       hypervisor: docker
       roles:
       - agent
-    sles12-S390X-1:
+    sles15-S390X-1:
       docker_cmd:
       - "/sbin/init"
-      image: sles:12
-      platform: sles-12-s390x
+      image: registry.suse.com/bci/bci-init:15.7
+      platform: sles-15-s390x
+      docker_image_commands:
+      - cp /bin/true /sbin/agetty
+      - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
       hypervisor: docker
       roles:
       - agent
