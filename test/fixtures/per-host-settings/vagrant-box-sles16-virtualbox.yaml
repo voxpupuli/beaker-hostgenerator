@@ -2,4 +2,14 @@
 arguments_string: --hypervisor vagrant sles16-64a
 environment_variables: {}
 expected_hash:
-expected_exception: BeakerHostGenerator::Exceptions::InvalidNodeSpecError
+  HOSTS:
+    sles16-64-1:
+      box: cusae/sles16-virtualbox
+      box_url: https://voxdl.cusae.com/boxes/sles16-virtualbox-amd64.box
+      synced_folder: disabled
+      platform: sles-16-x86_64
+      hypervisor: vagrant
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:
