@@ -6,7 +6,7 @@ expected_hash:
     sles16-AARCH64-1:
       platform: sles-16-aarch64
       hypervisor: vmpooler
-      template: sles-16-aarch64
+      template: sles-16-arm64
       roles:
       - agent
       - dashboard
@@ -21,7 +21,7 @@ expected_hash:
     sles16-AARCH64-2:
       platform: sles-16-aarch64
       hypervisor: vmpooler
-      template: sles-16-aarch64
+      template: sles-16-arm64
       roles:
       - agent
       - database

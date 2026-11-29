@@ -10,7 +10,7 @@ module BeakerHostGenerator
       SLES_ARCHITECTURES = {
         '64' => 'x86_64',
         '32' => 'i386',
-        'AARCH64' => 'aarch64',
+        'AARCH64' => 'arm64',
       }.freeze
 
       # default global configuration keys
