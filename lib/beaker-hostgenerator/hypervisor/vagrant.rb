@@ -110,6 +110,14 @@ module BeakerHostGenerator
             'box_url' => 'https://voxdl.cusae.com/boxes/sles16-libvirt-amd64.box',
           },
         },
+        # VirtualBox only ships arm64 guests on arm64 hosts, and there is no
+        # arm64 build for that provider.
+        'sles16-AARCH64' => {
+          'vagrant_libvirt' => {
+            'box' => 'cusae/sles16-aarch64',
+            'box_url' => 'https://voxdl.cusae.com/boxes/sles16-libvirt-aarch64.box',
+          },
+        },
         'ubuntu2204-64' => {
           'vagrant' => {
             'box' => 'ubuntu-jammy-amd64',
