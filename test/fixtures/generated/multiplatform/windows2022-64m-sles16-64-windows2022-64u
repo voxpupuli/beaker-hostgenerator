@@ -1,0 +1,32 @@
+---
+arguments_string: windows2022-64m-sles16-64-windows2022-64u
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    windows2022-64-1:
+      platform: windows-2022-64
+      packaging_platform: windows-2012-x64
+      ruby_arch: x64
+      template: win-2022-x86_64
+      hypervisor: vmpooler
+      roles:
+      - agent
+      - master
+    sles16-64-1:
+      platform: sles-16-x86_64
+      hypervisor: vmpooler
+      template: sles-16-x86_64
+      roles:
+      - agent
+    windows2022-64-2:
+      platform: windows-2022-64
+      packaging_platform: windows-2012-x64
+      ruby_arch: x64
+      template: win-2022-x86_64
+      hypervisor: vmpooler
+      roles:
+      - agent
+      - ca
+  CONFIG:
+    pooling_api: https://vmpooler-prod.k8s.infracore.puppet.net/
+expected_exception:
