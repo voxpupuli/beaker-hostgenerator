@@ -98,10 +98,13 @@ module BeakerHostGenerator
       # x86_64 only. https://yum.oracle.com/boxes/
       PROVIDER_PLATFORM_BOX_OVERRIDES = {
         # SUSE does not publish SLES boxes on Vagrant Cloud and the generic/
-        # box does not exist for SLES 16. The libvirt box is built from SUSE's
-        # Minimal VM image and served from our own mirror. There is no
-        # VirtualBox build.
+        # box does not exist for SLES 16. Both boxes are built from SUSE's
+        # Minimal VM image and served from our own mirror.
         'sles16-64' => {
+          'vagrant' => {
+            'box' => 'cusae/sles16-virtualbox',
+            'box_url' => 'https://voxdl.cusae.com/boxes/sles16-virtualbox-amd64.box',
+          },
           'vagrant_libvirt' => {
             'box' => 'cusae/sles16',
             'box_url' => 'https://voxdl.cusae.com/boxes/sles16-libvirt-amd64.box',
