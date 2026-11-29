@@ -7,6 +7,12 @@ module BeakerHostGenerator
     class Vmpooler < BeakerHostGenerator::Hypervisor::Interface
       include BeakerHostGenerator::Data
 
+      SLES_ARCHITECTURES = {
+        '64' => 'x86_64',
+        '32' => 'i386',
+        'AARCH64' => 'aarch64',
+      }.freeze
+
       # default global configuration keys
       def global_config
         {
@@ -40,12 +46,7 @@ module BeakerHostGenerator
         when /^(sles)/
           os = Regexp.last_match(1)
           version = node_info['ostype'].sub(os, '')
-          arch = case node_info['bits']
-                 when '64'
-                   'x86_64'
-                 when '32'
-                   'i386'
-                 end
+          arch = SLES_ARCHITECTURES[node_info['bits']]
           base_config['template'] ||= "#{os}-#{version}-#{arch}" if arch
 
         when /^fedora/, /^opensuse/, /^panos/
