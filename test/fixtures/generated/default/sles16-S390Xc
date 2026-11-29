@@ -1,0 +1,14 @@
+---
+arguments_string: sles16-S390Xc
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles16-S390X-1:
+      platform: sles-16-s390x
+      hypervisor: vmpooler
+      roles:
+      - agent
+      - dashboard
+  CONFIG:
+    pooling_api: https://vmpooler-prod.k8s.infracore.puppet.net/
+expected_exception:
