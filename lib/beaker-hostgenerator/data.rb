@@ -721,7 +721,7 @@ module BeakerHostGenerator
       yield %w[aix73-POWER aix-7.3-power]
 
       # SLES
-      [11, 12, 15].each do |release|
+      [11, 12, 15, 16].each do |release|
         yield ["sles#{release}-32", "sles-#{release}-i386"] if release == 11
         yield ["sles#{release}-64", "sles-#{release}-x86_64"]
         yield ["sles#{release}-S390X", "sles-#{release}-s390x"]
