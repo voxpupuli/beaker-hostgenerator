@@ -54,6 +54,7 @@ jobs:
           - oracle10-64
           - rocky9-64
           - rocky10-64
+          - sles16-64
           - ubuntu2204-64
           - ubuntu2404-64
           - ubuntu2604-64

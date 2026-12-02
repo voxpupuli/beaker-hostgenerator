@@ -1,0 +1,15 @@
+---
+arguments_string: --hypervisor vagrant_libvirt sles16-AARCH64a
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles16-AARCH64-1:
+      box: cusae/sles16-aarch64
+      box_url: https://voxdl.cusae.com/boxes/sles16-libvirt-aarch64.box
+      synced_folder: disabled
+      platform: sles-16-aarch64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:

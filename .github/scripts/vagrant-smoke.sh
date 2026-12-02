@@ -222,9 +222,19 @@ echo "$out"
 [ "$status" -eq 0 ] && ! echo "$out" | grep -qE "^(E:|W: Failed to fetch)"
 '
 dnf_refresh='sudo dnf -q -y makecache --refresh'
+# The SLES Minimal VM has no repositories until it is registered. A box with
+# no repositories is still usable for Beaker, so only refresh when one exists.
+zypper_refresh='
+if sudo zypper -n lr 2>/dev/null | grep -q "^[0-9]"; then
+  sudo zypper -n refresh
+else
+  echo "No repositories configured"
+fi
+'
 
 case "$platform_os" in
   debian* | ubuntu*) refresh=$apt_refresh ;;
+  sles*) refresh=$zypper_refresh ;;
   *) refresh=$dnf_refresh ;;
 esac
 

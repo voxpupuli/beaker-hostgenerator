@@ -1,0 +1,15 @@
+---
+arguments_string: sles16-AARCH64c
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles16-AARCH64-1:
+      platform: sles-16-aarch64
+      hypervisor: vmpooler
+      template: sles-16-arm64
+      roles:
+      - agent
+      - dashboard
+  CONFIG:
+    pooling_api: https://vmpooler-prod.k8s.infracore.puppet.net/
+expected_exception:

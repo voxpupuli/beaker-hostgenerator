@@ -39,6 +39,8 @@ module BeakerHostGenerator
           os = Regexp.last_match(1)
           version = node_info['ostype'].sub(os, '')
           arch = case node_info['bits']
+                 when 'AARCH64'
+                   'arm64'
                  when 'POWER'
                    'power8'
                  end
