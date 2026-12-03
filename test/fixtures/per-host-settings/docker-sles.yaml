@@ -6,7 +6,7 @@ expected_hash:
     sles15-64-1:
       docker_cmd:
       - "/sbin/init"
-      image: registry.suse.com/bci/bci-init:15.7
+      image: registry.suse.com/bci/bci-init:15
       docker_platform: linux/amd64
       platform: sles-15-x86_64
       docker_image_commands:
@@ -19,7 +19,7 @@ expected_hash:
     sles16-64-1:
       docker_cmd:
       - "/sbin/init"
-      image: registry.suse.com/bci/bci-init:16.1
+      image: registry.suse.com/bci/bci-init:16
       docker_platform: linux/amd64
       platform: sles-16-x86_64
       docker_image_commands:
