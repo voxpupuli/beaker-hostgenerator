@@ -67,7 +67,7 @@ expected_hash:
     sles15-S390X-1:
       docker_cmd:
       - "/sbin/init"
-      image: registry.suse.com/bci/bci-init:15.7
+      image: registry.suse.com/bci/bci-init:15
       platform: sles-15-s390x
       docker_image_commands:
       - cp /bin/true /sbin/agetty

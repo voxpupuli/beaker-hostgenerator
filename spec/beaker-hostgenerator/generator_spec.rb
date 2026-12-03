@@ -161,7 +161,7 @@ module BeakerHostGenerator
       it 'rejects versions without a BCI image' do
         expect { run_cli_with_options(['--hypervisor', 'docker', 'sles12-64']) }
           .to raise_error(Exceptions::InvalidNodeSpecError,
-                          'No Docker image is available for sles12-64. Supported SLES versions: 15, 16. ' \
+                          'No Docker image is available for sles12-64. Docker images are available for SLES 15 and later. ' \
                           'Choose an image with {image=...} to use another version.')
       end
 
