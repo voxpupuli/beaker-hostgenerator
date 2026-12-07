@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.9.0](https://github.com/voxpupuli/beaker-hostgenerator/tree/3.9.0) (2026-12-07)
+
+[Full Changelog](https://github.com/voxpupuli/beaker-hostgenerator/compare/3.8.1...3.9.0)
+
+**Implemented enhancements:**
+
+- Use major version tags for SLES images [\#535](https://github.com/voxpupuli/beaker-hostgenerator/pull/535) ([bwitt](https://github.com/bwitt))
+- Add SLES support [\#532](https://github.com/voxpupuli/beaker-hostgenerator/pull/532) ([bwitt](https://github.com/bwitt))
+- vagrant: use vendor catalogs for Oracle Linux 7-9 and AlmaLinux 8-10 [\#519](https://github.com/voxpupuli/beaker-hostgenerator/pull/519) ([GlazerMann](https://github.com/GlazerMann))
+- OpenBSD: add versions 7.9 and 8.0 support [\#509](https://github.com/voxpupuli/beaker-hostgenerator/pull/509) ([GlazerMann](https://github.com/GlazerMann))
+- FreeBSD: add versions 14 and 15 support [\#506](https://github.com/voxpupuli/beaker-hostgenerator/pull/506) ([alaunay](https://github.com/alaunay))
+- Add Vagrant boxes for Rocky 10, Oracle 10, Ubuntu 22.04/24.04/26.04, Amazon 2023, Oracle ARM64 [\#505](https://github.com/voxpupuli/beaker-hostgenerator/pull/505) ([GlazerMann](https://github.com/GlazerMann))
+- Generalize the lima template matching code [\#457](https://github.com/voxpupuli/beaker-hostgenerator/pull/457) ([ekohl](https://github.com/ekohl))
+
+**Fixed bugs:**
+
+- Use Fedora release mirrors for Fedora 44 and 45 Vagrant boxes [\#527](https://github.com/voxpupuli/beaker-hostgenerator/pull/527) ([GlazerMann](https://github.com/GlazerMann))
+- Use Canonical's Ubuntu 22.04 VirtualBox Vagrant box [\#522](https://github.com/voxpupuli/beaker-hostgenerator/pull/522) ([GlazerMann](https://github.com/GlazerMann))
+- Parse host layouts into node records and preserve nested settings [\#517](https://github.com/voxpupuli/beaker-hostgenerator/pull/517) ([GlazerMann](https://github.com/GlazerMann))
+- Allow digits in arbitrary role names [\#512](https://github.com/voxpupuli/beaker-hostgenerator/pull/512) ([GlazerMann](https://github.com/GlazerMann))
+- Emit docker\_platform for the docker hypervisor [\#494](https://github.com/voxpupuli/beaker-hostgenerator/pull/494) ([GlazerMann](https://github.com/GlazerMann))
+
+**Closed issues:**
+
+- BHG Doesn't allow numbers in the roles [\#149](https://github.com/voxpupuli/beaker-hostgenerator/issues/149)
+
 ## [3.8.1](https://github.com/voxpupuli/beaker-hostgenerator/tree/3.8.1) (2026-11-05)
 
 [Full Changelog](https://github.com/voxpupuli/beaker-hostgenerator/compare/3.8.0...3.8.1)
