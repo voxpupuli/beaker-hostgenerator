@@ -1,0 +1,55 @@
+---
+arguments_string: --hypervisor vagrant_libvirt ubuntu2004-64a-AARCH64a-amazon2-AARCH64a-debian11-AARCH64a-debian12-AARCH64a-fedora40-64a
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    ubuntu2004-64-1:
+      box: cloud-image/ubuntu-20.04
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-20.04.json
+      synced_folder: disabled
+      platform: ubuntu-20.04-amd64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+    ubuntu2004-AARCH64-2:
+      box: cloud-image/ubuntu-20.04
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-20.04.json
+      synced_folder: disabled
+      platform: ubuntu-20.04-aarch64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+    amazon2-AARCH64-1:
+      box: cloud-image/amazon-linux-2
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/amazon-linux-2.json
+      synced_folder: disabled
+      platform: amazon-2-aarch64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+    debian11-AARCH64-1:
+      box: cloud-image/debian-11
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-11.json
+      synced_folder: disabled
+      platform: debian-11-aarch64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+    debian12-AARCH64-1:
+      box: cloud-image/debian-12
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-12.json
+      synced_folder: disabled
+      platform: debian-12-aarch64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+    fedora40-64-1:
+      box: cloud-image/fedora-40
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-40.json
+      synced_folder: disabled
+      platform: fedora-40-x86_64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:

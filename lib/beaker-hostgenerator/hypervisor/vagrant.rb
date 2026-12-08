@@ -8,6 +8,15 @@ module BeakerHostGenerator
     class Vagrant < BeakerHostGenerator::Hypervisor::Interface
       include BeakerHostGenerator::Data
 
+      CLOUD_IMAGE_CATALOG_URL = 'https://alchemy-solutions.github.io/vagrant-cloud-images/boxes'.freeze
+
+      def self.cloud_image_box(name)
+        {
+          'box' => "cloud-image/#{name}",
+          'box_url' => "#{CLOUD_IMAGE_CATALOG_URL}/#{name}.json",
+        }.freeze
+      end
+
       DEBIAN_VERSION_CODES = {
         # No newer releases available
         # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1104105
@@ -17,18 +26,8 @@ module BeakerHostGenerator
         '10' => 'buster',
       }.freeze
 
-      # Platforms whose default box does not exist. For most of them that is the
-      # generic/ namespace: those boxes were built by Lavabit, which has ceased
-      # operations, so no new images are published there. A platform not listed
-      # here keeps its default box (generic/<ostype>, or the OS's own box such
-      # as debian/ or centos/).
-      #
-      # The cloud-image/ boxes here and in PLATFORM_BOX_OVERRIDES are temporary.
-      # They are hosted on Vagrant Cloud (HCP Vagrant), which shuts down on
-      # 31 December 2026, after which they no longer resolve. Each of them needs
-      # a box_url pointing at a host that keeps serving it, which is to be added
-      # in a follow-up. Until then, the nightly smoke test from #500 is what
-      # notices a box that has stopped resolving.
+      # Platforms whose default generic/<ostype> box does not exist. A platform
+      # not listed here keeps its default box.
       BOX_OVERRIDES = {
         # Oracle publishes its own boxes (including libvirt) in a catalog rather
         # than on Vagrant Cloud, so the box needs to be fetched from there.
@@ -48,27 +47,6 @@ module BeakerHostGenerator
         'oracle10' => {
           'box' => 'oraclelinux/10',
           'box_url' => 'https://oracle.github.io/vagrant-projects/boxes/oraclelinux/10.json',
-        },
-        # The generic/ubuntu2204 box has DNS issues.
-        'ubuntu2204' => {
-          'box' => 'cloud-image/ubuntu-22.04',
-        },
-        'ubuntu2404' => {
-          'box' => 'cloud-image/ubuntu-24.04',
-        },
-        'ubuntu2604' => {
-          'box' => 'cloud-image/ubuntu-26.04',
-        },
-        'amazon2023' => {
-          'box' => 'cloud-image/amazon-linux-2023',
-        },
-        # Replace the official fedora/<version>-cloud-base box, which is not
-        # available for these releases.
-        'fedora42' => {
-          'box' => 'cloud-image/fedora-42',
-        },
-        'fedora43' => {
-          'box' => 'cloud-image/fedora-43',
         },
       }.freeze
 
@@ -90,8 +68,7 @@ module BeakerHostGenerator
 
       # Platforms whose box depends on the hypervisor, by platform and then by
       # hypervisor name. A hypervisor that is not listed for the platform has no
-      # box, and raises an error. These take precedence over
-      # PLATFORM_BOX_OVERRIDES and BOX_OVERRIDES.
+      # box, and raises an error. These take precedence over BOX_OVERRIDES.
       #
       # Oracle publishes aarch64 boxes in a catalog of their own, for
       # VirtualBox only (the "Apple Silicon" boxes). The libvirt boxes are
@@ -102,7 +79,7 @@ module BeakerHostGenerator
             'box' => 'ubuntu-jammy-amd64',
             'box_url' => 'https://cloud-images.ubuntu.com/releases/22.04/release/ubuntu-22.04-server-cloudimg-amd64-vagrant.box',
           },
-          'vagrant_libvirt' => BOX_OVERRIDES.fetch('ubuntu2204'),
+          'vagrant_libvirt' => cloud_image_box('ubuntu-22.04'),
         },
         'oracle8-AARCH64' => {
           'vagrant' => {
@@ -124,23 +101,11 @@ module BeakerHostGenerator
         },
       }.freeze
 
-      # Platforms (OS and architecture) whose default box has no build for that
-      # architecture, while the same OS on another architecture is fine.
-      # These take precedence over BOX_OVERRIDES. The cloud-image/ boxes are
-      # temporary, as explained at BOX_OVERRIDES.
-      PLATFORM_BOX_OVERRIDES = {
-        # The debian/ boxes are only mapped for 64 bit, so ARM64 would fall
-        # back to generic/debian13 (see BOX_OVERRIDES for generic/).
-        'debian13-AARCH64' => {
-          'box' => 'cloud-image/debian-13',
-        },
-      }.freeze
-
       # The Vagrant provider used by each hypervisor, for the distributions that
-      # publish one box file per provider on their own mirror (CentOS Stream and
-      # Rocky Linux). 'provider' is the provider's name, which the file names
-      # end in; 'centos_label' and 'rocky_label' are how each distribution
-      # spells it in the rest of the file name. Both distributions look the
+      # publish one box file per provider on their own mirror (CentOS Stream,
+      # Fedora and Rocky Linux). 'provider' is the provider's name, which the
+      # file names end in; 'centos_label' and 'rocky_label' are how CentOS and
+      # Rocky spell it in the rest of the file name. They all look the
       # hypervisor up here, so they cannot disagree on which provider it is.
       MIRROR_BOX_PROVIDERS = {
         'vagrant' => {
@@ -161,9 +126,11 @@ module BeakerHostGenerator
       ROCKY_BOX_VERSIONS = %w[9 10].freeze
 
       # Release compose IDs appearing in Fedora's official box filenames.
+      # Other Fedora releases use a cloud-image/ box.
       FEDORA_BOX_COMPOSES = { '44' => '1.7', '45' => '1.4' }.freeze
 
-      # Architecture in box file names, by beaker-hostgenerator bits.
+      # Architecture in box file names, by beaker-hostgenerator bits. The
+      # cloud-image/ boxes are built for these architectures too.
       BOX_FILE_ARCHITECTURES = {
         '64' => 'x86_64',
         'AARCH64' => 'aarch64',
@@ -181,21 +148,24 @@ module BeakerHostGenerator
                                box
                              when /^almalinux/
                                node_info['ostype'].sub(/(\d)/, '/\1')
-                             when /^fedora/
-                               node_info['ostype'].sub(/(\d)/, '/\1') + '-cloud-base'
                              else
                                "generic/#{node_info['ostype']}"
                              end
 
         case node_info['platform']
-        when /\Aalmalinux(8|9|10)-(?:64|AARCH64)\z/
-          # The vendor catalog has ARM64 boxes for VirtualBox. The libvirt
-          # fallback is hosted on HCP Vagrant until 31 December 2026.
+        when /\Aalmalinux\d+-(?:64|AARCH64)\z/
+          # The vendor catalog has ARM64 boxes for VirtualBox only, so libvirt
+          # uses a cloud-image/ box instead. A box picked by the user replaces
+          # either catalog.
           if node_info['bits'] == 'AARCH64' && @name == 'vagrant_libvirt'
-            base_config['box'] = "cloud-image/almalinux-#{Regexp.last_match(1)}"
+            apply_cloud_image_box(node_info, base_config)
           elsif !node_info['host_settings'].key?('box')
             base_config['box_url'] = "https://vagrant.almalinux.org/#{base_config['box']}"
           end
+        when /\Aubuntu\d[02468]04-/, /\Aamazon(?:2|2023)-/, /\Adebian\d+-AARCH64\z/
+          # The generic/ boxes were built by Lavabit, which has ceased
+          # operations, and the debian/ boxes are only mapped for 64 bit
+          apply_cloud_image_box(node_info, base_config)
         when /^debian(\d+)-64/
           version = Regexp.last_match(1)
           if (codename = DEBIAN_VERSION_CODES[version])
@@ -207,8 +177,13 @@ module BeakerHostGenerator
           # Like the box overrides below, a box picked by the user replaces this
           box_url = centos_stream_box_url(version)
           base_config['box_url'] = box_url if box_url && !node_info['host_settings'].key?('box')
-        when /\Afedora(44|45)-(?:64|AARCH64)\z/
-          apply_fedora_box(node_info, base_config, Regexp.last_match(1))
+        when /\Afedora(\d+)-/
+          version = Regexp.last_match(1)
+          if FEDORA_BOX_COMPOSES.key?(version)
+            apply_fedora_box(node_info, base_config, version)
+          else
+            apply_cloud_image_box(node_info, base_config)
+          end
         when /^rocky(\d+)-/
           version = Regexp.last_match(1)
           apply_rocky_box(node_info, base_config, version) if ROCKY_BOX_VERSIONS.include?(version)
@@ -248,13 +223,7 @@ module BeakerHostGenerator
       def apply_rocky_box(node_info, base_config, version)
         return if node_info['host_settings'].key?('box')
 
-        arch = BOX_FILE_ARCHITECTURES[node_info['bits']]
-        unless arch
-          raise BeakerHostGenerator::Exceptions::InvalidNodeSpecError,
-                "No Vagrant box is available for #{node_info['platform']}. " \
-                "Supported architectures: #{BOX_FILE_ARCHITECTURES.keys.join(', ')}. " \
-                'Choose a box with {box=...} to use another architecture.'
-        end
+        arch = box_file_architecture(node_info)
 
         # Not a user error if the hypervisor is missing: fail loudly (KeyError)
         # instead of reporting it as an unsupported architecture.
@@ -265,10 +234,37 @@ module BeakerHostGenerator
         base_config['box_url'] = "https://dl.rockylinux.org/pub/rocky/#{version}/images/#{arch}/#{file}"
       end
 
+      # The cloud-image/ catalogs are named after the OS release, so new
+      # releases need no change here. The catalog picks the build for the
+      # host's architecture.
+      def apply_cloud_image_box(node_info, base_config)
+        return if node_info['host_settings'].key?('box')
+
+        box_file_architecture(node_info) # rejects unsupported architectures
+        name = case node_info['ostype']
+               when /\Aubuntu(\d\d)(\d\d)\z/
+                 "ubuntu-#{Regexp.last_match(1)}.#{Regexp.last_match(2)}"
+               when /\Aamazon(\d+)\z/
+                 "amazon-linux-#{Regexp.last_match(1)}"
+               else
+                 node_info['ostype'].sub(/(\d+)\z/, '-\1')
+               end
+        base_config.merge!(self.class.cloud_image_box(name))
+      end
+
+      def box_file_architecture(node_info)
+        BOX_FILE_ARCHITECTURES.fetch(node_info['bits']) do
+          raise BeakerHostGenerator::Exceptions::InvalidNodeSpecError,
+                "No Vagrant box is available for #{node_info['platform']}. " \
+                "Supported architectures: #{BOX_FILE_ARCHITECTURES.keys.join(', ')}. " \
+                'Choose a box with {box=...} to use another architecture.'
+        end
+      end
+
       def apply_fedora_box(node_info, base_config, version)
         return if node_info['host_settings'].key?('box')
 
-        arch = BOX_FILE_ARCHITECTURES.fetch(node_info['bits'])
+        arch = box_file_architecture(node_info)
         provider = MIRROR_BOX_PROVIDERS.fetch(@name).fetch('provider')
         if arch == 'aarch64' && provider == 'virtualbox'
           raise BeakerHostGenerator::Exceptions::InvalidNodeSpecError,
@@ -283,9 +279,8 @@ module BeakerHostGenerator
         base_config['box_url'] = "https://download.fedoraproject.org/pub/fedora/linux/releases/#{version}/Cloud/#{arch}/images/#{file}"
       end
 
-      # Replaces the default box with the PROVIDER_PLATFORM_BOX_OVERRIDES,
-      # PLATFORM_BOX_OVERRIDES or BOX_OVERRIDES entry for the platform, if there
-      # is one.
+      # Replaces the default box with the PROVIDER_PLATFORM_BOX_OVERRIDES or
+      # BOX_OVERRIDES entry for the platform, if there is one.
       #
       # The overrides come as a set: Oracle's box is only valid together with
       # the catalog URL it is fetched from. User host settings are merged in
@@ -308,12 +303,6 @@ module BeakerHostGenerator
           end
 
           base_config.merge!(provider_override)
-          return
-        end
-
-        platform_override = PLATFORM_BOX_OVERRIDES[node_info['platform']]
-        if platform_override
-          base_config.merge!(platform_override)
           return
         end
 
