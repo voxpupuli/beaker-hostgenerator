@@ -99,7 +99,8 @@ module BeakerHostGenerator
       PROVIDER_PLATFORM_BOX_OVERRIDES = {
         # SUSE does not publish SLES boxes on Vagrant Cloud and the generic/
         # box does not exist for SLES 16. Both boxes are built from SUSE's
-        # Minimal VM image and served from our own mirror.
+        # Minimal VM image and served from voxdl.cusae.com, which is neither
+        # owned by the project nor permanent.
         'sles16-64' => {
           'vagrant' => {
             'box' => 'cusae/sles16-virtualbox',
@@ -110,8 +111,9 @@ module BeakerHostGenerator
             'box_url' => 'https://voxdl.cusae.com/boxes/sles16-libvirt-amd64.box',
           },
         },
-        # VirtualBox only ships arm64 guests on arm64 hosts, and there is no
-        # arm64 build for that provider.
+        # There is no arm64 build of the SLES 16 box for VirtualBox, so the
+        # platform is libvirt only. VirtualBox would run an arm64 guest, but
+        # only on an arm64 host.
         'sles16-AARCH64' => {
           'vagrant_libvirt' => {
             'box' => 'cusae/sles16-aarch64',
