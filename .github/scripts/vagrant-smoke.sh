@@ -203,6 +203,8 @@ case "$platform_os" in
     ;;
   oracle*) expected_id=ol ;;
   amazon*) expected_id=amzn ;;
+  # Rolling release, without a VERSION_ID
+  archlinux*) expected_id=arch ;;
   *) expected_id=$(sed -E 's/[0-9].*//' <<<"$platform_os") ;;
 esac
 if [ "$os_id" != "$expected_id" ] ||
@@ -223,8 +225,9 @@ fi
 cat dns.log
 
 # apt-get update exits 0 when it could not fetch some indexes, so the output is
-# checked as well. dnf makecache --refresh exits non-zero on its own. The
-# command runs in the guest, so its variables must not expand here.
+# checked as well. dnf makecache --refresh and pacman -Syy exit non-zero on
+# their own. The command runs in the guest, so its variables must not expand
+# here.
 # shellcheck disable=SC2016
 apt_refresh='
 out=$(sudo apt-get -q update 2>&1)
@@ -233,9 +236,11 @@ echo "$out"
 [ "$status" -eq 0 ] && ! echo "$out" | grep -qE "^(E:|W: Failed to fetch)"
 '
 dnf_refresh='sudo dnf -q -y makecache --refresh'
+pacman_refresh='sudo pacman -Syy --noconfirm'
 
 case "$platform_os" in
   debian* | ubuntu*) refresh=$apt_refresh ;;
+  archlinux*) refresh=$pacman_refresh ;;
   *) refresh=$dnf_refresh ;;
 esac
 

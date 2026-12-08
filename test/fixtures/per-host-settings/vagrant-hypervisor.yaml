@@ -29,7 +29,8 @@ expected_hash:
       roles:
       - agent
     debian11-64-1:
-      box: debian/bullseye64
+      box: cloud-image/debian-11
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-11.json
       synced_folder: disabled
       platform: debian-11-amd64
       hypervisor: vagrant_libvirt
