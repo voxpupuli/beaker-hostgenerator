@@ -1,10 +1,18 @@
 ---
-arguments_string: --hypervisor vagrant_libvirt fedora41-64a-fedora42-64a-fedora43-64a
+arguments_string: --hypervisor vagrant_libvirt fedora39-64a-fedora41-64a-fedora42-64a-fedora43-64a
 environment_variables: {}
 expected_hash:
   HOSTS:
+    fedora39-64-1:
+      box: fedora/39-cloud-base
+      synced_folder: disabled
+      platform: fedora-39-x86_64
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
     fedora41-64-1:
-      box: fedora/41-cloud-base
+      box: cloud-image/fedora-41
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-41.json
       synced_folder: disabled
       platform: fedora-41-x86_64
       hypervisor: vagrant_libvirt
@@ -12,6 +20,7 @@ expected_hash:
       - agent
     fedora42-64-1:
       box: cloud-image/fedora-42
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-42.json
       synced_folder: disabled
       platform: fedora-42-x86_64
       hypervisor: vagrant_libvirt
@@ -19,6 +28,7 @@ expected_hash:
       - agent
     fedora43-64-1:
       box: cloud-image/fedora-43
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-43.json
       synced_folder: disabled
       platform: fedora-43-x86_64
       hypervisor: vagrant_libvirt

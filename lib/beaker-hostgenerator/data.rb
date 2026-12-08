@@ -135,9 +135,6 @@ module BeakerHostGenerator
                         general: {
                           'platform' => 'archlinux-rolling-x64',
                         },
-                        vagrant: {
-                          'box' => 'archlinux/archlinux',
-                        },
                         docker: {
                           'image' => 'archlinux/archlinux',
                         },
