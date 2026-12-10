@@ -4,7 +4,8 @@ environment_variables: {}
 expected_hash:
   HOSTS:
     fedora32-64-1:
-      box: fedora/32-cloud-base
+      box: cloud-image/fedora-32
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/fedora-32.json
       synced_folder: disabled
       platform: fedora-32-x86_64
       hypervisor: vagrant

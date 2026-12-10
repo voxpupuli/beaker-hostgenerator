@@ -12,6 +12,7 @@ expected_hash:
       - agent
     debian13-AARCH64-2:
       box: cloud-image/debian-13
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/debian-13.json
       synced_folder: disabled
       platform: debian-13-aarch64
       hypervisor: vagrant_libvirt
@@ -35,6 +36,7 @@ expected_hash:
       - agent
     almalinux9-AARCH64-2:
       box: cloud-image/almalinux-9
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-9.json
       synced_folder: disabled
       platform: el-9-aarch64
       hypervisor: vagrant_libvirt
@@ -58,6 +60,7 @@ expected_hash:
       - agent
     almalinux10-AARCH64-2:
       box: cloud-image/almalinux-10
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/almalinux-10.json
       synced_folder: disabled
       platform: el-10-aarch64
       hypervisor: vagrant_libvirt

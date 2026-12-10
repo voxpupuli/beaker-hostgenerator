@@ -37,7 +37,8 @@ expected_hash:
       - agent
     ubuntu1804-64-1:
       hypervisor: vagrant
-      box: generic/ubuntu1804
+      box: cloud-image/ubuntu-18.04
+      box_url: https://alchemy-solutions.github.io/vagrant-cloud-images/boxes/ubuntu-18.04.json
       synced_folder: disabled
       platform: ubuntu-18.04-amd64
       roles:

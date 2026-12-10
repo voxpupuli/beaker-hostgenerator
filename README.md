@@ -80,13 +80,22 @@ e.g. `ubuntu2204-AARCH64{docker_platform=linux/arm64/v8}`.
 ### Vagrant box catalogs
 
 The generated config includes a vendor catalog URL for Oracle Linux 7–10 and
-AlmaLinux 8–10 on x86_64. Use Vagrant 2.4 or newer for AlmaLinux 9 and 10
+AlmaLinux on x86_64. Use Vagrant 2.4 or newer for AlmaLinux 9 and 10
 with VirtualBox, on ARM64 and x86_64 alike. Their ARM64 libvirt defaults use
-`cloud-image/` boxes from HCP Vagrant, which shuts down on 31 December 2026.
+`cloud-image/` boxes.
 To use a different box, supply `{box=...}` and, if needed, `box_url` in the same host settings.
 
-If you already have an AlmaLinux box installed from HCP Vagrant, follow the
-vendor's migration steps to refresh its cached catalog URL.
+Ubuntu LTS, Amazon Linux 2 and 2023, Debian on ARM64, and Fedora releases
+other than 44 and 45 also default to `cloud-image/` boxes.
+The `cloud-image/` boxes come from the
+[vagrant-cloud-images](https://github.com/alchemy-solutions/vagrant-cloud-images)
+catalogs on GitHub Pages. Use Vagrant 2.4 or newer,
+which picks the box for the host's architecture.
+The box is named after the release, so a new release works once its catalog is published.
+
+If you already have an AlmaLinux or `cloud-image/` box installed from HCP Vagrant,
+remove it with `vagrant box remove` so that it is added again from its new catalog.
+For AlmaLinux, the vendor's migration steps refresh its cached catalog URL instead.
 [AlmaLinux catalog migration guide](https://almalinux.org/blog/2026-11-02-vagrant-catalog/#boxes-you-already-have)
 
 ## Usage
