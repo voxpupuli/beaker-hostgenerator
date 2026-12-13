@@ -107,12 +107,7 @@ module BeakerHostGenerator
             'rm -f /usr/sbin/policy-rc.d',
             'apt-get update && apt-get install -y cron locales-all net-tools wget gnupg iproute2',
           ]
-        when /^opensuse/
-          [
-            'cp /bin/true /sbin/agetty',
-            'zypper install -y cron iproute2 tar wget which',
-          ]
-        when /^sles/
+        when /^(opensuse|sles)/
           [
             'cp /bin/true /sbin/agetty',
             'zypper install -y cron iproute2 tar wget which',

@@ -1,0 +1,33 @@
+---
+arguments_string: --hypervisor=docker opensuse15-64-opensuse16-64
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    opensuse15-64-1:
+      docker_cmd:
+      - "/sbin/init"
+      image: opensuse/leap:15
+      docker_platform: linux/amd64
+      platform: opensuse-15-x86_64
+      docker_image_commands:
+      - cp /bin/true /sbin/agetty
+      - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
+      hypervisor: docker
+      roles:
+      - agent
+    opensuse16-64-1:
+      docker_cmd:
+      - "/sbin/init"
+      image: opensuse/leap:16
+      docker_platform: linux/amd64
+      platform: opensuse-16-x86_64
+      docker_image_commands:
+      - cp /bin/true /sbin/agetty
+      - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
+      hypervisor: docker
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:

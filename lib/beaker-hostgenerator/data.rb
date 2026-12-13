@@ -825,6 +825,7 @@ module BeakerHostGenerator
         yield ["opensuse#{release}-32", "opensuse-#{release}-i386"]
         yield ["opensuse#{release}-64", "opensuse-#{release}-x86_64"]
       end
+      yield %w[opensuse16-64 opensuse-16-x86_64]
 
       # macOS
       yield %w[osx1015-64 osx-10.15-x86_64]
