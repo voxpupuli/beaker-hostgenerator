@@ -724,6 +724,7 @@ module BeakerHostGenerator
       [11, 12, 15, 16].each do |release|
         yield ["sles#{release}-32", "sles-#{release}-i386"] if release == 11
         yield ["sles#{release}-64", "sles-#{release}-x86_64"]
+        yield ["sles#{release}-AARCH64", "sles-#{release}-aarch64"] if release >= 16
         yield ["sles#{release}-S390X", "sles-#{release}-s390x"]
         yield ["sles#{release}-POWER", "sles-#{release}-ppc64le"] if release >= 12
       end

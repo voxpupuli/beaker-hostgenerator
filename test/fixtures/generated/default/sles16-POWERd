@@ -1,0 +1,14 @@
+---
+arguments_string: sles16-POWERd
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles16-POWER-1:
+      platform: sles-16-ppc64le
+      hypervisor: vmpooler
+      roles:
+      - agent
+      - database
+  CONFIG:
+    pooling_api: https://vmpooler-prod.k8s.infracore.puppet.net/
+expected_exception:

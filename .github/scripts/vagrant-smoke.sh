@@ -233,9 +233,20 @@ echo "$out"
 [ "$status" -eq 0 ] && ! echo "$out" | grep -qE "^(E:|W: Failed to fetch)"
 '
 dnf_refresh='sudo dnf -q -y makecache --refresh'
+# The SLES boxes carry a local repository built from the installation media.
+# A guest with no repository cannot install packages, so a box without one is
+# a failure, not a reason to skip the check.
+zypper_refresh='
+if ! sudo zypper -n lr 2>/dev/null | grep -qE "^[[:space:]]*[0-9]+ *\|"; then
+  echo "No zypper repository configured on the guest"
+  exit 1
+fi
+sudo zypper -n refresh
+'
 
 case "$platform_os" in
   debian* | ubuntu*) refresh=$apt_refresh ;;
+  sles*) refresh=$zypper_refresh ;;
   *) refresh=$dnf_refresh ;;
 esac
 

@@ -1,0 +1,14 @@
+---
+arguments_string: --hypervisor vagrant_libvirt sles16-S390Xa{box=custom/s390x}
+environment_variables: {}
+expected_hash:
+  HOSTS:
+    sles16-S390X-1:
+      box: custom/s390x
+      synced_folder: disabled
+      platform: sles-16-s390x
+      hypervisor: vagrant_libvirt
+      roles:
+      - agent
+  CONFIG: {}
+expected_exception:
