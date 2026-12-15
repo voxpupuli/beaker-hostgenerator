@@ -1,5 +1,5 @@
 module BeakerHostGenerator
   module Version
-    STRING = '3.8.1'
+    STRING = '3.9.0'
   end
 end
