@@ -23,6 +23,7 @@ expected_hash:
       docker_image_commands:
       - cp /bin/true /sbin/agetty
       - zypper install -y cron iproute2 tar wget which
+      - systemctl enable sshd
       hypervisor: docker
       roles:
       - agent
