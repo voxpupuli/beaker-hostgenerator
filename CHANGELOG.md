@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.10.0](https://github.com/voxpupuli/beaker-hostgenerator/tree/3.10.0) (2026-12-31)
+
+[Full Changelog](https://github.com/voxpupuli/beaker-hostgenerator/compare/3.9.0...3.10.0)
+
+**Implemented enhancements:**
+
+- Get `cloud-image` boxes from GitHub Pages [\#539](https://github.com/voxpupuli/beaker-hostgenerator/pull/539) ([bwitt](https://github.com/bwitt))
+
 ## [3.9.0](https://github.com/voxpupuli/beaker-hostgenerator/tree/3.9.0) (2026-12-15)
 
 [Full Changelog](https://github.com/voxpupuli/beaker-hostgenerator/compare/3.8.1...3.9.0)
